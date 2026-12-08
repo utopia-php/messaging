@@ -25,7 +25,7 @@
     "php": ">=8.1.0",
     "ext-curl": "*",
     "ext-openssl": "*",
-    "phpmailer/phpmailer": "6.9.1",
+    "phpmailer/phpmailer": "^7.4",
     "giggsey/libphonenumber-for-php-lite": "9.0.23",
     "utopia-php/telemetry": "^0.4"
   },
