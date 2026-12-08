@@ -13,6 +13,8 @@ class TwilioTest extends Base
      */
     public function testSendSMS(): void
     {
+        $this->requireEnvironment('TWILIO_ACCOUNT_SID', 'TWILIO_AUTH_TOKEN', 'TWILIO_TO', 'TWILIO_FROM');
+
         $sender = new Twilio(\getenv('TWILIO_ACCOUNT_SID'), \getenv('TWILIO_AUTH_TOKEN'));
         $to = [\getenv('TWILIO_TO')];
         $from = \getenv('TWILIO_FROM');

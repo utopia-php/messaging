@@ -11,6 +11,8 @@ class MailgunTest extends Base
 {
     public function testSendEmail(): void
     {
+        $this->requireEnvironment('MAILGUN_API_KEY', 'MAILGUN_DOMAIN', 'TEST_EMAIL');
+
         $key = \getenv('MAILGUN_API_KEY');
         $domain = \getenv('MAILGUN_DOMAIN');
 
@@ -44,6 +46,8 @@ class MailgunTest extends Base
 
     public function testSendEmailWithAttachments(): void
     {
+        $this->requireEnvironment('MAILGUN_API_KEY', 'MAILGUN_DOMAIN', 'TEST_EMAIL');
+
         $key = \getenv('MAILGUN_API_KEY');
         $domain = \getenv('MAILGUN_DOMAIN');
 

@@ -24,6 +24,8 @@ class ResendTest extends Base
 
     public function testSendEmail(): void
     {
+        $this->requireEnvironment('RESEND_API_KEY');
+
         $to = $this->testEmail;
         $subject = 'Test Subject';
         $content = 'Test Content';
@@ -48,6 +50,8 @@ class ResendTest extends Base
 
     public function testSendEmailWithHtml(): void
     {
+        $this->requireEnvironment('RESEND_API_KEY');
+
         $to = $this->testEmail;
         $subject = 'Test HTML Subject';
         $content = '<h1>Test HTML Content</h1><p>This is a test email with HTML content.</p>';
@@ -69,6 +73,8 @@ class ResendTest extends Base
 
     public function testSendEmailWithReplyTo(): void
     {
+        $this->requireEnvironment('RESEND_API_KEY');
+
         $to = $this->testEmail;
         $subject = 'Test Reply-To Subject';
         $content = 'Test Content with Reply-To';
@@ -92,6 +98,8 @@ class ResendTest extends Base
 
     public function testSendMultipleEmails(): void
     {
+        $this->requireEnvironment('RESEND_API_KEY');
+
         $to1 = $this->testEmail;
         $to2 = $this->testEmail;
         $subject = 'Test Batch Subject';
@@ -117,6 +125,8 @@ class ResendTest extends Base
 
     public function testSendEmailWithFileAttachment(): void
     {
+        $this->requireEnvironment('RESEND_API_KEY');
+
         $message = new Email(
             to: [$this->testEmail],
             subject: 'Test File Attachment',
@@ -137,6 +147,8 @@ class ResendTest extends Base
 
     public function testSendEmailWithStringAttachment(): void
     {
+        $this->requireEnvironment('RESEND_API_KEY');
+
         $message = new Email(
             to: [$this->testEmail],
             subject: 'Test String Attachment',

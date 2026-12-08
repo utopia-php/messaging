@@ -11,6 +11,8 @@ class SendgridTest extends Base
 {
     public function testSendEmail(): void
     {
+        $this->requireEnvironment('SENDGRID_API_KEY', 'TEST_EMAIL', 'TEST_FROM_EMAIL');
+
         $key = getenv('SENDGRID_API_KEY');
         $sender = new Sendgrid($key);
 
@@ -38,6 +40,8 @@ class SendgridTest extends Base
 
     public function testSendEmailWithAttachment(): void
     {
+        $this->requireEnvironment('SENDGRID_API_KEY', 'TEST_EMAIL', 'TEST_FROM_EMAIL');
+
         $key = \getenv('SENDGRID_API_KEY');
         $sender = new Sendgrid($key);
 

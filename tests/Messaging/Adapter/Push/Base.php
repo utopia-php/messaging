@@ -16,8 +16,15 @@ abstract class Base extends TestBase
      */
     abstract protected function getTo(): array;
 
+    /**
+     * @return array<string>
+     */
+    abstract protected function getEnvironment(): array;
+
     public function testSend(): void
     {
+        $this->requireEnvironment(...$this->getEnvironment());
+
         $message = new Push(
             to: $this->getTo(),
             title: 'Test title',
@@ -38,6 +45,8 @@ abstract class Base extends TestBase
 
     public function testSendSilent(): void
     {
+        $this->requireEnvironment(...$this->getEnvironment());
+
         $message = new Push(
             to: $this->getTo(),
             data: [
@@ -53,6 +62,8 @@ abstract class Base extends TestBase
 
     public function testSendCritical(): void
     {
+        $this->requireEnvironment(...$this->getEnvironment());
+
         $message = new Push(
             to: $this->getTo(),
             title: 'Test title',
@@ -67,6 +78,8 @@ abstract class Base extends TestBase
 
     public function testSendPriority(): void
     {
+        $this->requireEnvironment(...$this->getEnvironment());
+
         $message = new Push(
             to: $this->getTo(),
             title: 'Test title',
