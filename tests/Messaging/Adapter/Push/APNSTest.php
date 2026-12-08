@@ -24,6 +24,17 @@ class APNSTest extends Base
         );
     }
 
+    protected function getEnvironment(): array
+    {
+        return [
+            'APNS_AUTHKEY_8KVVCLA3HL',
+            'APNS_AUTH_ID',
+            'APNS_TEAM_ID',
+            'APNS_BUNDLE_ID',
+            'APNS_TO',
+        ];
+    }
+
     protected function getTo(): array
     {
         return [\getenv('APNS_TO')];

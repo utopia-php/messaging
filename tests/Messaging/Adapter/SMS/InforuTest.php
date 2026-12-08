@@ -13,6 +13,8 @@ class InforuTest extends Base
      */
     public function testSendSMS(): void
     {
+        $this->requireEnvironment('INFORU_SENDER_ID', 'INFORU_API_TOKEN');
+
         $sender = new Inforu(
             senderId: \getenv('INFORU_SENDER_ID'),
             apiToken: \getenv('INFORU_API_TOKEN'),

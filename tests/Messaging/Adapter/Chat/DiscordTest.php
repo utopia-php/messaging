@@ -11,6 +11,8 @@ class DiscordTest extends Base
 {
     public function testSendMessage(): void
     {
+        $this->requireEnvironment('DISCORD_WEBHOOK_URL');
+
         $url = \getenv('DISCORD_WEBHOOK_URL');
 
         $sender = new Discord($url);

@@ -13,6 +13,8 @@ class Fast2SMSTest extends Base
      */
     public function testQuickSMS(): void
     {
+        $this->requireEnvironment('FAST2SMS_API_KEY', 'FAST2SMS_TO');
+
         $sender = new Fast2SMS(
             apiKey: getenv('FAST2SMS_API_KEY'),
             useDLT: false
@@ -33,6 +35,8 @@ class Fast2SMSTest extends Base
      */
     public function testDLTSMS(): void
     {
+        $this->requireEnvironment('FAST2SMS_API_KEY', 'FAST2SMS_SENDER_ID', 'FAST2SMS_MESSAGE_ID', 'FAST2SMS_TO');
+
         $sender = new Fast2SMS(
             apiKey: getenv('FAST2SMS_API_KEY'),
             senderId: getenv('FAST2SMS_SENDER_ID'),

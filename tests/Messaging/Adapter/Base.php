@@ -44,4 +44,13 @@ class Base extends TestCase
         $this->assertEquals('', $response['results'][0]['error'], \var_export($response, true));
         $this->assertEquals('success', $response['results'][0]['status'], \var_export($response, true));
     }
+
+    protected function requireEnvironment(string ...$names): void
+    {
+        $missing = \array_filter($names, fn (string $name) => (\getenv($name) ?: '') === '');
+
+        if ($missing !== []) {
+            $this->markTestSkipped('Missing environment: ' . \implode(', ', $missing));
+        }
+    }
 }

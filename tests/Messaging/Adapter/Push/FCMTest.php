@@ -16,6 +16,14 @@ class FCMTest extends Base
         $this->adapter = new FCMAdapter($serverKey);
     }
 
+    protected function getEnvironment(): array
+    {
+        return [
+            'FCM_SERVICE_ACCOUNT_JSON',
+            'FCM_TO',
+        ];
+    }
+
     protected function getTo(): array
     {
         return [\getenv('FCM_TO')];
