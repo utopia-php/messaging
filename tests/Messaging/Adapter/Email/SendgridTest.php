@@ -11,7 +11,7 @@ class SendgridTest extends Base
 {
     public function testSendEmail(): void
     {
-        $this->requireEnvironment('SENDGRID_API_KEY', 'TEST_EMAIL', 'TEST_FROM_EMAIL');
+        $this->requireEnvironment('SENDGRID_API_KEY', 'TEST_EMAIL', 'TEST_FROM_EMAIL', 'TEST_CC_EMAIL', 'TEST_BCC_EMAIL');
 
         $key = getenv('SENDGRID_API_KEY');
         $sender = new Sendgrid($key);
